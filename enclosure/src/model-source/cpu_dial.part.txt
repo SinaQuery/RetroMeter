@@ -1,0 +1,17 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "CPU dial" {
+  material "Paper" (density: 0.0009 g/mm3)
+  color "#F1E8D0"
+  made by cut then glue
+
+  // Scale plate. [0, 0] is the needle's pivot.
+  sketch scale_plan on xy(-1.2) { plate = rect(37.4, 27.9, center: [0, 14.05]) }
+  scale_plate = extrude(scale_plan, 0.4)
+
+  // Name plate, one step in front, with the dome that hides the pivot.
+  sketch name_plan on xy(-0.8) { plate = rect(37.4, 13.9, center: [0, -3.45]) + circle(d: 19.2, center: [0, -1]) }
+  name_plate = extrude(name_plan, 2)
+
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

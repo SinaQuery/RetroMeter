@@ -1,0 +1,13 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "GPU dial, red print" {
+  material "Printing ink" (density: 0.0012 g/mm3)
+  color "#c4262e"
+  made by "printing"
+  // The owner's own artwork: the scale, then the name plate in front.
+  sketch print_0_plan on xy(-0.8) { ink = move(import("gpu_scale.svg", color: "#C4262E"), by: [-19, 3.5]) }
+  print_0 = extrude(print_0_plan, 0.05)
+  sketch print_1_plan on xy(1.2) { ink = move(import("gpu_name.svg", color: "#C4262E"), by: [-19, -11.35]) }
+  print_1 = extrude(print_1_plan, 0.05)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

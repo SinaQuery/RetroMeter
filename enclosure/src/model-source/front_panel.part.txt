@@ -1,0 +1,45 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Front panel" {
+  use side = part("side_board.part")
+  material "Plywood" (density: 0.00065 g/mm3)
+  color "#d3920f"
+  made by saw then drill then coat
+  or made by laser
+  or made by cnc_router
+
+  // why: the owner measured the outside. The openings are scaled from photos, about 1 mm either way.
+  param height: length = 95 in 80..120 "Panel height"
+  param thick: length = 3 in 2..6 "Panel thickness"
+  param window_d: length = 35 in 25..38 "Meter window"
+  param window_y: length = 64.5 in 58..70 "Meter window height"
+  param window_x: length = 1 in -3..3 "Middle meter, off center"
+  param window_pitch: length = 46.5 in 43..50 "Meter spacing"
+  param lcd_w: length = 71.4 in 70..76 "LCD opening width"
+  param lcd_h: length = 24.4 in 24..27 "LCD opening height"
+  param lcd_x: length = -27.5 in -35..-20 "LCD, off center"
+  param lcd_y: length = 23.8 in 20..26 "LCD height"
+  param toggle_d: length = 6.2 in 5..8 "Toggle hole"
+  let toggle = [20, 21.7]
+  let screw_x = side.width / 2 - 5.5
+  let windows = [[window_x - window_pitch, window_y], [window_x, window_y], [window_x + window_pitch, window_y]]
+
+  sketch plan on xy {
+    outline = rect(side.width, height, center: [0, height / 2], corner: 4)
+  }
+  panel = extrude(plan, thick)
+
+  // Openings for the three meters.
+  meter_windows = hole(panel.top, at: windows, d: window_d)
+  // Opening for the LCD's metal frame.
+  sketch lcd_plan on panel.top { opening = rect(lcd_w, lcd_h, center: [lcd_x, lcd_y]) }
+  lcd_window = cut(lcd_plan)
+  toggle_hole = hole(panel.top, at: toggle, d: toggle_d)
+  // rough: where the lamps' LEDs come through is hidden.
+  led_holes = hole(panel.top, at: [[43, 10.7], [66, 10.7], [53.5, 24.7]], d: 5)
+  corner_screws = hole(panel.top, at: [[-screw_x, 10], [screw_x, 10], [-screw_x, 85], [screw_x, 85]], d: 3)
+  soft_rim = fillet(edges(panel.top, panel.sides), 0.8)
+
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(corner_screws, at: panel.top)
+}

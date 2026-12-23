@@ -1,0 +1,39 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Side board" {
+  material "Beech" (density: 0.0007 g/mm3)
+  color "#b26a40"
+  made by saw then drill
+  or made by cnc_router
+
+  // why: the owner measured these on the real box, give or take 1 to 3 mm.
+  param width: length = 175 in 150..220 "Box width"
+  param height: length = 80 in 70..110 "Box height"
+  param depth: length = 90 in 75..130 "Depth at the bottom"
+  param top_depth: length = 40 in 30..80 "Depth at the top"
+  // why: thick enough to take the panel screws.
+  param thick: length = 18 in 10..25 "Side board thickness"
+  param sheet: length = 3 in 2..6 "Top and bottom thickness"
+
+  let run = depth - top_depth
+  let slope = atan2(height, run)
+  let k = run / height
+
+  // The trapezoid that sets the panel's lean, between the bottom and top boards.
+  sketch profile on yz(width / 2 - thick) {
+    trapezoid = polygon([[k * sheet, sheet], [depth, sheet], [depth, height - sheet], [k * (height - sheet), height - sheet]])
+  }
+  board = extrude(profile, thick)
+
+  // Pilot holes for the panel screws.
+  let ry = cos(slope)
+  let rz = sin(slope)
+  let sx = width / 2 - 5.5
+  frame low_seat = place(origin: [sx, 10 * ry, 10 * rz], z: [0, -rz, ry], x: [1, 0, 0])
+  frame high_seat = place(origin: [sx, 85 * ry, 85 * rz], z: [0, -rz, ry], x: [1, 0, 0])
+  low_pilot = hole(low_seat, at: [0, 0], d: 2, depth: 9)
+  high_pilot = hole(high_seat, at: [0, 0], d: 2, depth: 9)
+  rear_pilots = hole(board.back, at: [[-sx, 13], [-sx, height - 10]], d: 2, depth: 9)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

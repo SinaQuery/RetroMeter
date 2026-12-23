@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Sina Jahanbakhsh">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroMeter parts list</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a parts drawer label sheet, practical and exact
+   IDEA: the parts list printed on the back of a kit's schematic page
+   PICTURE: the live checklist itself, filtered by plan, with a progress bar
+   COLOUR and TYPE: same graph paper and wire colours as the wiring pages; IBM Plex Sans + Mono
+   LAYOUT: title, plan switch + progress, grouped checklist, then MOSFET table and board prep */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1720);--grid:light-dark(#e6eef5,#17232e);--ink:light-dark(#16202a,#dce6ee);--mute:light-dark(#5b6873,#8fa0ad);
+--panel:light-dark(#f3f7fa,#132029);--line:light-dark(#d3dde5,#24333f);--box:light-dark(#ffffff,#101b24);
+--a:light-dark(#d62828,#ff6161);--b:light-dark(#e07a00,#ffa63d);--ok:light-dark(#23914a,#52d483);--warn:light-dark(#a87f00,#f2c94c);--bad:light-dark(#c2185b,#ff74aa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:22px;margin:28px 0 10px;line-height:1.2}
+.by{color:var(--mute);font-size:14px;margin:0 0 10px}
+.lede{color:var(--mute);margin:0 0 18px;max-width:68ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--box);border:1px solid var(--line);border-radius:12px;padding:12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.seg button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{border:1px solid var(--line);border-radius:24px;background:var(--panel)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.prog{flex:1 1 200px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.track{flex:1;height:10px;border-radius:5px;background:var(--panel);overflow:hidden}
+.fill{height:100%;width:0;background:var(--ok);transition:width .3s}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+.list{background:var(--box);border:1px solid var(--line);border-radius:12px;margin-top:16px;overflow:hidden}
+.grp{font:600 13px "IBM Plex Sans";color:var(--mute);padding:14px 16px 6px;background:var(--panel)}
+label.row{display:grid;grid-template-columns:28px 56px minmax(0,1.3fr) minmax(0,1fr) 90px;gap:10px;align-items:start;padding:12px 16px;border-top:1px solid var(--line);cursor:pointer}
+label.row input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ok)}
+.q{font:600 15px "IBM Plex Mono",monospace;white-space:nowrap}
+.p b{display:block}.p span,.n{font-size:14px;color:var(--mute)}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;justify-self:start;white-space:nowrap;border:1px solid currentColor}
+.t-A{color:var(--a)}.t-B{color:var(--b)}.t-both{color:var(--mute)}.t-opt{color:var(--mute);border-style:dashed}
+label.row.done b{text-decoration:line-through;color:var(--mute)}
+@media(max-width:640px){label.row{grid-template-columns:28px 44px minmax(0,1fr)}.row .n{grid-column:3}.row .tag{grid-column:3}}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--box)}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.r{font-weight:700;white-space:nowrap}.r-Chosen{color:var(--b)}.r-Best{color:var(--ok)}.r-Good{color:var(--ok)}.r-OK{color:var(--warn)}.r-Avoid{color:var(--bad)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.card{background:var(--panel);border-radius:12px;padding:18px 20px}.card p{margin:0 0 10px}.card p:last-child{margin:0}
+.card ul{margin:0;padding-left:20px}.card li{margin-bottom:6px}
+#msg{font-size:14px;color:var(--ok);min-height:1em}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<section class="band"><div class="wrap">
+<h1>RetroMeter parts list</h1>
+<p class="by">Created by Sina Jahanbakhsh</p>
+<p class="lede">Pick your plan, tick what you already have, and copy the rest as a shopping list. Plan A is the 5V build with a level shifter (recommended). Plan B is the 3.3V build without one.</p>
+<div class="bar">
+  <div class="seg" role="group" aria-label="Plan"><button type="button" data-p="A" aria-pressed="true">Plan A · 5V + shifter</button><button type="button" data-p="B" aria-pressed="false">Plan B · 3.3V</button></div>
+  <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span id="count"></span></div>
+  <button type="button" class="btn" id="copy">Copy shopping list</button>
+</div>
+<p id="msg" aria-live="polite"></p>
+<div class="list" id="list"></div>
+
+<h2>Backlight switch: 2N2222 and alternatives</h2>
+<p class="lede" style="margin-bottom:12px">You're using a 2N2222: GPIO7 → 470 Ω → base, 10 kΩ base to GND, emitter to GND, collector to the joined LED (−) wire. Alternatives below: another NPN with the same wiring, or a logic‑level MOSFET (fully on at 3.3 V) with a 100 Ω gate resistor.</p>
+<div style="overflow-x:auto"><table class="stack"><thead><tr><th>Rating</th><th>Part</th><th>Package</th><th>Ratings</th><th>At 3.3 V gate</th><th>Notes</th></tr></thead><tbody id="mos"></tbody></table></div>
+
+<h2>Board preparation</h2>
+<div class="cols">
+<div class="card">
+<h3 style="margin:0 0 8px">MCP4725 address jumpers</h3>
+<ul>
+<li><b>DAC A:</b> leave the ADDR jumper as it is (A0 to GND, address 0x60).</li>
+<li><b>DAC B and C:</b> cut the ADDR jumper trace if there is one, and on HW-315 boards remove the 10 k&#8486; resistor from ADDR to GND, so A0 is free. Then wire A0 to its select line (GPIO3 and GPIO0). Check with a multimeter that A0 no longer beeps to GND.</li>
+</ul>
+</div>
+<div class="card">
+<h3 style="margin:0 0 8px">The 472 pull‑up resistors</h3>
+<p><b>Plan A, with the shifter: yes, remove some.</b> They all sit on the 5 V side, so they're safe for the ESP32, but four sets of 4.7 kΩ plus the shifter's own 10 kΩ add up to about 1 kΩ. That's too strong for the chips to pull low reliably. Remove the two 472s on two of the DACs, and keep them on one DAC and on the HW‑61.</p>
+<p><b>Plan B:</b> remove them on two DACs and on the HW‑61. Keep only one DAC's set, which sits at 3.3 V.</p>
+<p>If a board has a pull‑up solder jumper, cutting it does the same job as desoldering.</p>
+</div>
+</div>
+</div></section>
+<script>
+{
+const D={"bom": [["Core", "1", "ESP32-C3 Super Mini", "USB-C, native USB", "both", "Have it"], ["Core", "3", "MCP4725 DAC board", "HW-315 clone or SparkFun breakout, 12-bit I2C", "both", "Have it. Free the ADDR pin on DAC B and C (see notes)"], ["Core", "1", "LCD1602 + HW-61 I2C backpack", "5 V LCD, PCF8574 backpack", "both", "Have it"], ["Core", "3", "VU meter", "500 µA, coil measured ≈ 396 Ω", "both", "Have it. Check polarity with an AA + 4.7 kΩ"], ["Core", "1", "USB-C cable", "data + power (not charge-only)", "both", ""], ["I2C", "1", "Level shifter, 4-channel", "BSS138 bidirectional module", "A", "Plan A only"], ["I2C", "1", "Level shifter, 2-channel", "BSS138 module, or reuse 2 channels of a 4-ch", "opt", "Plan B, only if the LCD is blank or glitchy"], ["Meters", "3", "Resistor 8.2 kΩ", "1 %, 1/4 W metal film", "A", "Meter series resistor at 5 V"], ["Meters", "3", "Trimmer 2 kΩ", "multiturn, 3296W (marked 202)", "A", "Full-scale calibration at 5 V"], ["Meters", "3", "Resistor 5.6 kΩ", "1 %, 1/4 W metal film", "B", "Meter series resistor at 3.3 V"], ["Meters", "3", "Trimmer 1 kΩ", "multiturn, 3296W (marked 102)", "B", "Full-scale calibration at 3.3 V"], ["Meters", "3", "Diode 1N4148", "small signal", "both", "Across each meter, cathode to +"], ["Backlight LEDs", "4", "LED + 100 Ω resistor", "one resistor per LED, 1/4 W", "both", "Have it. Logo + 3 meters, about 17 mA each. Use 150 Ω for red or yellow LEDs"], ["Backlight LEDs", "1", "NPN transistor 2N2222", "PN2222A, TO-92 (or metal TO-18)", "both", "Between the joined LED (−) wire and GND. Check the pinout, it varies"], ["Backlight LEDs", "1", "Resistor 470 Ω", "1/4 W", "both", "Base resistor, about 5 mA base current"], ["Backlight LEDs", "1", "Resistor 10 kΩ", "1/4 W", "both", "Base pull-down to GND, keeps the LEDs off at boot"], ["Disk LED", "1", "LED 3 mm or 5 mm", "any colour", "both", "Disk activity light"], ["Disk LED", "1", "Resistor 330 Ω", "1/4 W", "both", "About 4 mA from GPIO10"], ["PWR LED", "1", "LED for the PWR light", "red", "both", "Always on while USB power is present"], ["PWR LED", "1", "Resistor 150 to 220 Ω (PWR)", "1/4 W", "both", "From 5V to the LED. Gives a red LED about 13 to 19 mA"], ["Page switch", "1", "Mini toggle switch, ON-OFF-ON", "MTS-103, 3 pins, SPDT with centre off", "both", "Have it. Picks the LCD page. Check the centre is really off (not MTS-102 ON-ON)"], ["Page switch", "2", "Resistor 10 kΩ (divider)", "1/4 W, 1 % or 5 %", "both", "GPIO1 to 3V3 and GPIO1 to GND: holds 1.65 V in the centre position"], ["Page switch", "1", "Capacitor 100 nF (switch)", "ceramic (104)", "both", "GPIO1 to GND, steadies the ADC reading"], ["Power", "1", "PTC resettable fuse 0.5 A", "MF-R050 (through-hole) or 1206/1812 SMD 0.5 A hold", "both", "Between ESP32 5V pin and the rest"], ["Power", "1", "Capacitor 100 µF", "electrolytic, 10 V or 16 V", "both", "5 V rail, after the fuse"], ["Power", "2", "Capacitor 100 nF", "ceramic (104)", "both", "One on 5 V, one on 3V3 near the DACs"], ["Build", "1", "Perfboard / prototype PCB", "about 7 × 9 cm", "both", ""], ["Build", "1 set", "Pin headers + Dupont or JST-XH connectors", "2.54 mm", "both", "Makes the meters and LCD unpluggable"], ["Build", "—", "Hook-up wire", "24–26 AWG, several colours", "both", "Keep I2C wires under 30 cm"], ["Build", "1", "USB power meter", "USB-A or USB-C inline", "opt", "Optional: check the real current draw"]], "mos": [["Chosen", "2N2222 / PN2222A (NPN transistor)", "TO-92 or TO-18 (through-hole)", "40 V, 600 mA", "≈ 0.2 V drop when on", "Your pick. 470 Ω base resistor, 10 kΩ base to GND. Check E/B/C pinout, it differs between versions."], ["Best", "AO3400A", "SOT-23 (SMD)", "30 V, 5.7 A", "≈ 0.05 Ω at 2.5 V", "Fully on at 3.3 V. Cheap and very common. Needs a SOT-23 adapter board for perfboard."], ["Best", "SI2302 / A2SHB", "SOT-23 (SMD)", "20 V, 2.5 A", "≈ 0.1 Ω at 2.5 V", "Same footprint as AO3400, often sold in the same kits."], ["Best", "IRLML2502 / IRLML6244", "SOT-23 (SMD)", "20 V, 4 A / 6 A", "≈ 0.05 Ω at 2.5 V", "International Rectifier parts, made for 2.5 V gate drive."], ["Good", "IRLZ44N", "TO-220 (through-hole)", "55 V, 47 A", "≈ 0.03 Ω at 4 V, fine at 3.3 V for this load", "Huge overkill, but the easiest logic-level through-hole part to find. Check the L: IRLZ, not IRFZ."], ["Good", "IRLB8721", "TO-220 (through-hole)", "30 V, 62 A", "≈ 0.01 Ω at 4.5 V, threshold 1.35–2.35 V", "Great at 3.3 V gate drive."], ["Good", "IRL540N / FQP30N06L", "TO-220 (through-hole)", "100 V / 60 V", "logic-level, threshold up to 2–2.5 V", "Fine for this load at 3.3 V."], ["Good", "BC337 / S8050 (NPN transistor)", "TO-92 (through-hole)", "45 V, 500–800 mA", "≈ 0.2 V drop when on", "Same wiring as the 2N2222 (470 Ω base). Not BC547 (100 mA max)."], ["Avoid", "IRFZ44N, IRF540N, IRF3205, IRF520", "TO-220", "—", "need about 10 V on the gate", "Not logic-level: only half-on at 3.3 V. Easy to confuse with IRLZ44N."], ["Avoid", "2N7000, BS170, 2N7002", "TO-92 / SOT-23", "60 V, 0.2–0.5 A", "several ohms at 3.3 V, threshold up to 3 V", "May not switch fully at 3.3 V, and not worth the risk here."]]};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let plan="A",have={};
+try{plan=localStorage.getItem("rm-plan")||"A";have=JSON.parse(localStorage.getItem("rm-have")||"{}")}catch(e){}
+const key=r=>r[2]+"|"+r[3];
+const inPlan=r=>r[4]==="both"||r[4]==="opt"||r[4]===plan;
+const TAG={both:"both plans",A:"plan A",B:"plan B",opt:"optional"};
+const list=document.getElementById("list");
+function render(){
+  const rows=D.bom.filter(inPlan);let g=null,out="";
+  rows.forEach(r=>{
+    if(r[0]!==g){g=r[0];out+=`<div class="grp">${esc(g)}</div>`}
+    const k=key(r),on=!!have[k];
+    out+=`<label class="row${on?" done":""}"><input type="checkbox" data-k="${esc(k)}"${on?" checked":""}><span class="q">${esc(r[1])}</span><span class="p"><b>${esc(r[2])}</b><span>${esc(r[3])}</span></span><span class="n">${esc(r[5])}</span><span class="tag t-${r[4]}">${TAG[r[4]]}</span></label>`;
+  });
+  list.innerHTML=out;
+  const need=rows.filter(r=>r[4]!=="opt"),got=need.filter(r=>have[key(r)]).length;
+  document.getElementById("count").textContent=`${got} of ${need.length} parts ready`;
+  document.getElementById("fill").style.width=(need.length?got/need.length*100:0)+"%";
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===plan));
+}
+const save=()=>{try{localStorage.setItem("rm-plan",plan);localStorage.setItem("rm-have",JSON.stringify(have))}catch(e){}};
+list.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)have[k]=1;else delete have[k];save();render()});
+document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;plan=b.dataset.p;save();render()});
+document.getElementById("copy").addEventListener("click",async()=>{
+  const rows=D.bom.filter(r=>inPlan(r)&&r[4]!=="opt"&&!have[key(r)]);
+  const txt="RetroMeter shopping list (plan "+plan+")\n"+rows.map(r=>`${r[1]} x ${r[2]} (${r[3]})`).join("\n");
+  const m=document.getElementById("msg");
+  try{await navigator.clipboard.writeText(txt);m.textContent=`Copied ${rows.length} items.`}catch(e){m.textContent="Copy was blocked by the browser."}
+});
+document.getElementById("mos").innerHTML=D.mos.map(r=>`<tr><td class="r r-${r[0]}">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td></tr>`).join("");
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "LCD text" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#e8f4ff"
+  bought
+  // An example of the temperature page: 16 characters on each of 2 lines.
+  sketch plan on xy(-0.6) {
+    upper = text("CPU 48C  GPU 51C", height: 4.3, font: mono, at: [0, 1], align: center)
+    lower = text("NVMe 39C", height: 4.3, font: mono, at: [-28.5, -5.6], align: left)
+  }
+  letters = extrude(plan, 0.05)
+  frame bezel_front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

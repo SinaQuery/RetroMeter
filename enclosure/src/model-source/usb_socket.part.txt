@@ -1,0 +1,20 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "USB-C socket" {
+  material "Glass-filled plastic" (density: 0.0018 g/mm3)
+  color "#46484c"
+  bought
+  designation "USB-C panel socket, round, threaded, 4 wires"
+  // rough: flange and place from the photo of the box, the rest from the seller's photo.
+  sketch half on xz { half = polygon([[0, -17], [4.6, -17], [4.6, -14], [5.4, -13.7], [5.4, -13.4], [4.8, -13.1], [4.8, -13], [5.4, -12.7], [5.4, -12.4], [4.8, -12.1], [4.8, -12], [5.4, -11.7], [5.4, -11.4], [4.8, -11.1], [4.8, -11], [5.4, -10.7], [5.4, -10.4], [4.8, -10.1], [4.8, -10], [5.4, -9.7], [5.4, -9.4], [4.8, -9.1], [4.8, -9], [5.4, -8.7], [5.4, -8.4], [4.8, -8.1], [4.8, -8], [5.4, -7.7], [5.4, -7.4], [4.8, -7.1], [4.8, -7], [5.4, -6.7], [5.4, -6.4], [4.8, -6.1], [4.8, -6], [5.4, -5.7], [5.4, -5.4], [4.8, -5.1], [4.8, -5], [5.4, -4.7], [5.4, -4.4], [4.8, -4.1], [4.8, -4], [5.4, -3.7], [5.4, -3.4], [4.8, -3.1], [4.8, -3], [5.4, -2.7], [5.4, -2.4], [4.8, -2.1], [4.8, -2], [5.4, -1.7], [5.4, -1.4], [4.8, -1.1], [4.8, -1], [5.4, -0.7], [5.4, -0.4], [4.8, -0.1], [4.8, 0], [4.8, 0], [7, 0], [7, 1.4], [6.4, 2], [0, 2]]) }
+  body = revolve(half, axis: y)
+  // Two flats run along the thread.
+  sketch flat_plan on xy(0) { flats = rect(3, 14, center: [6.5, 0]) + rect(3, 14, center: [-6.5, 0]) }
+  flats = cut(flat_plan, depth: 17)
+  // The opening for the plug, with the contact tongue left in its middle.
+  sketch slot_plan on xy(2) { slot = rect(9, 3.3, corner: 1.6) }
+  slot = cut(slot_plan, depth: 8)
+  sketch tongue_plan on xy(-6) { tongue = rect(6.7, 0.7) }
+  tongue = extrude(tongue_plan, 7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

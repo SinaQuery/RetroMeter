@@ -1,0 +1,19 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Brass strip" {
+  use panel = part("front_panel.part")
+  use side = part("side_board.part")
+  material "360 brass"
+  color "#d8b558"
+  made by cut then fold then glue
+
+  param width: length = 8.4 in 5..9 "Strip width"
+  param thick: length = 0.3 in 0.1..0.5 "Strip thickness"
+  let half = side.width / 2
+  // Folded round both ends of the panel.
+  sketch profile on xz {
+    channel = polygon([[-half - thick, 0], [-half, 0], [-half, panel.thick], [half, panel.thick], [half, 0], [half + thick, 0], [half + thick, panel.thick + thick], [-half - thick, panel.thick + thick]])
+  }
+  strip = extrude(profile, width, both: true)
+  frame middle = place(origin: [0, -41, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

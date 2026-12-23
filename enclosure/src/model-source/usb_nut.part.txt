@@ -1,0 +1,11 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "USB-C nut" {
+  material "304 stainless"
+  color "#b9bbbd"
+  bought
+  // rough: size from the seller's photo.
+  sketch plan on xy { nut = ngon(6, across: 14) - circle(d: 10.9) }
+  nut = extrude(plan, 2, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

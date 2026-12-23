@@ -1,0 +1,28 @@
+# Private: old versions and files from other projects
+_set-aside/
+
+# Private: raw photos and clips
+video&photo/
+
+# Large promo videos. Attach them to a GitHub release instead.
+promo-video/
+
+# Firmware build output and IDE files
+.pio/
+.idea/
+.vscode/
+
+# App: built programs, personal settings and logs. Attach RetroMeter.exe to a GitHub release instead.
+app/*.exe
+app/RetroMeter.settings.xml
+app/RetroMeter.settings.xml.tmp
+app/RetroMeter.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Windows
+Thumbs.db
+desktop.ini

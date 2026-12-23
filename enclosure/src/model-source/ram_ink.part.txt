@@ -1,0 +1,15 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "RAM dial, black print" {
+  material "Printing ink" (density: 0.0012 g/mm3)
+  color "#1b1b1b"
+  made by "printing"
+  // The owner's own artwork: the scale, then the name plate in front.
+  sketch print_0_plan on xy(-0.8) { ink = move(import("ram_scale.svg", color: "#1B1B1B"), by: [-19, 3.5]) }
+  print_0 = extrude(print_0_plan, 0.05)
+  sketch print_1_plan on xy(1.2) { ink = move(import("ram_name.svg", color: "#1B1B1B"), by: [-19, -11.35]) }
+  print_1 = extrude(print_1_plan, 0.05)
+  sketch print_2_plan on xy(1.2) { ink = move(import("ram_name.svg", color: "#6B6355"), by: [-19, -11.35]) }
+  print_2 = extrude(print_2_plan, 0.05)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

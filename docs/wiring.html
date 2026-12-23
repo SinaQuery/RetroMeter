@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Sina Jahanbakhsh">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroMeter wiring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a bench technician's service sheet, precise and calm
+   IDEA: the schematic page from an old hi-fi service manual, on graph paper
+   PICTURE: the full colour-coded wiring schematic, tap a net to isolate it
+   COLOUR and TYPE: white graph paper / night navy, wire colours carry meaning; IBM Plex Sans + Mono
+   LAYOUT: modest title, schematic full width, then pin maps and values in two columns */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1720);--grid:light-dark(#e6eef5,#17232e);--ink:light-dark(#16202a,#dce6ee);--mute:light-dark(#5b6873,#8fa0ad);
+--panel:light-dark(#f3f7fa,#132029);--line:light-dark(#d3dde5,#24333f);--box:light-dark(#ffffff,#101b24);
+--v5:light-dark(#d62828,#ff6161);--v33:light-dark(#e07a00,#ffa63d);--gnd:light-dark(#2b3640,#b9c6d0);
+--sda:light-dark(#1f6fd1,#5ea6ff);--scl:light-dark(#a87f00,#f2c94c);--selb:light-dark(#23914a,#52d483);--selc:light-dark(#0b8a8a,#43d3d3);
+--pwm:light-dark(#7b3fc4,#b892ff);--out:light-dark(#c2185b,#ff74aa);--fil:light-dark(#d98a00,#ffb43c);--disk:light-dark(#5f8a00,#b5e61d);--usb:light-dark(#47525c,#a9b6c0);--sw:light-dark(#4338ca,#9aa2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:700}
+.by{color:var(--mute);font-size:14px;margin:0 0 10px}
+.lede{color:var(--mute);margin:0 0 18px;max-width:68ch}
+h2{font-size:22px;margin:0 0 10px;line-height:1.2}
+.sheet{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--line);border-radius:10px}
+.scroll{overflow-x:auto}
+#sch{display:block;width:100%;min-width:900px;height:auto;font-family:"IBM Plex Mono",monospace}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.legend button{font:600 14px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--box);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.legend button i{width:22px;height:4px;border-radius:2px;display:block}
+.legend button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.legend button:focus-visible{outline:3px solid var(--sda);outline-offset:2px}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.dim{opacity:.12;transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.dim{transition:none}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td code,p code{font-family:"IBM Plex Mono",monospace;font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.card{background:var(--panel);border-radius:10px;padding:18px 20px}
+.card p{margin:0 0 10px}.card p:last-child{margin:0}
+.big{font-size:28px;font-weight:700;line-height:1.1;white-space:nowrap}
+ol{padding-left:22px;margin:0}li{margin-bottom:6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<section class="band"><div class="wrap">
+<h1>RetroMeter wiring</h1>
+<p class="by">Created by Sina Jahanbakhsh</p>
+<p class="lede">One USB cable from the PC powers everything and carries the stats. All three MCP4725s share one I2C bus: two select lines on their A0 pins decide which one answers.</p>
+<div class="sheet scroll"><svg id="sch" viewBox="0 0 1240 980" role="img" aria-label="Wiring schematic: ESP32-C3 drives a level shifter, which feeds a shared I2C bus to three MCP4725 DACs and an LCD; each DAC drives a VU meter through 8.2k plus a 2k trimmer; GPIO7 dims four backlight LEDs, each fed from 5V through its own 100 ohm resistor, with a 2N2222 transistor between their joined minus wire and ground; a PWR LED is always on from 5V through 150 to 220 ohm; GPIO1 reads a three-position LCD page switch through a 10k/10k divider."></svg></div>
+<div class="legend" id="legend"></div>
+<p class="hint">Tap a wire colour to highlight it, tap again to show all. A dot means wires are joined; lines that cross without a dot are not connected. The 5V, 3V3 and ground symbols all connect to the same supply nets.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div>
+<h2>ESP32-C3 Super Mini pins</h2>
+<table class="stack"><thead><tr><th>Pin</th><th>Goes to</th><th>Wire</th></tr></thead><tbody id="pins"></tbody></table>
+<p class="hint" style="margin-top:10px">GPIO2, 8 and 9 are boot pins and 18/19 are the USB port, so they stay free.</p>
+</div>
+<div>
+<h2>Which DAC answers</h2>
+<table class="stack"><thead><tr><th>Writing to</th><th>SEL B (GPIO3)</th><th>SEL C (GPIO0)</th><th>Address</th></tr></thead><tbody id="sel"></tbody></table>
+<p class="hint" style="margin-top:10px">The firmware switches these before each write. Remove any A0 jumper or resistor on DAC B and C (HW-315 boards have a 10 k&#8486; from ADDR to GND) so only the select line drives A0.</p>
+</div>
+<div class="card">
+<h2>Meter series resistor</h2>
+<p class="big">8.2 kΩ + 2 kΩ trim</p>
+<p>Meter: 500 µA full scale, coil measured 394–399 Ω. 5 V ÷ 500 µA = 10 kΩ total, minus the coil ≈ 9.6 kΩ. Use the trimmer's middle leg and one outer leg. It covers the ±10 % meter tolerance and USB voltage spread.</p>
+<p>Keep the fixed 8.2 kΩ in the chain: with the trimmer at zero the current tops out near 0.6 mA, safe for the meter. The 1N4148 (cathode to +) catches coil spikes.</p>
+</div>
+<div class="card">
+<h2>Backlight LEDs</h2>
+<p class="big">4 LEDs, 100 Ω each ≈ 70 mA</p>
+<p>One LED for the logo and one per meter. Each has its own 100 Ω, so (4.9 − 3.1 − 0.1) ÷ 100 ≈ 17 mA per white LED, about 70 mA for all four. Red or yellow LEDs drop only about 2 V and would take about 28 mA each, so give those 150 Ω.</p>
+<p>All the resistor ends go to 5V. The joined LED (−) wire goes to the 2N2222 <b>collector</b>, never straight to GND, or the LEDs stay on all the time. The firmware caps brightness at 60 % (<code>FILAMENT_CAP_PERCENT</code> in config.py, or <code>X 100</code> for full).</p>
+<p><b>PWR light:</b> separate from these four and always on: 5V → 150 to 220 Ω → LED → GND. That gives a red LED about 13 to 19 mA, inside the usual 20 mA rating.</p>
+<p>Check first, with the power off: the joined wire must not beep to the build's GND or to any meter (−).</p>
+</div>
+<div class="card">
+<h2>Safe for the PC's USB port</h2>
+<p class="big">≈ 150 mA typical · 250 mA worst</p>
+<table class="stack"><thead><tr><th>Load</th><th>Typical</th><th>Worst</th></tr></thead><tbody id="budget"></tbody></table>
+<p style="margin-top:10px">USB 2.0 gives 500 mA, USB 3 gives 900 mA, so normal use can't harm the PC. The 0.5 A PTC fuse covers a wiring short, the 100 µF cap keeps the plug‑in spike small, and there is no second power supply that could push current back into the PC.</p>
+</div>
+<div class="card">
+<h2>2N2222 pinout</h2>
+<p class="big">Check before soldering</p>
+<p>Plastic TO‑92, flat face toward you, legs down: <b>PN2222A</b> is <b>E · B · C</b> from left to right, but <b>P2N2222A</b> is <b>C · B · E</b>, and unbranded "2N2222" can be either. Metal TO‑18 can, viewed from the bottom: the leg next to the tab is <b>E</b>, then <b>B</b>, then <b>C</b> going round.</p>
+<p>Quick test: multimeter on diode mode, red probe on the middle candidate. If it reads about 0.6–0.7 V to both other legs, that's the base. Or use the meter's hFE socket: the orientation that reads 100+ is right. Base → 470 Ω → GPIO7, emitter → GND, collector → joined LED (−) wire.</p>
+</div>
+<div class="card">
+<h2>LCD page switch</h2>
+<p class="big">GPIO1 · 10k / 10k</p>
+<p>A 3‑pin ON‑OFF‑ON mini toggle (MTS‑103) picks the LCD page. Middle pin → GPIO1. Two 10 kΩ resistors hold GPIO1 at 1.65 V while the switch is in the centre (temps page). One outer pin goes to GND (network page), the other to 3V3 (power + clocks page). 100 nF from GPIO1 to GND keeps the reading steady.</p>
+<p>The firmware reads it about 100 times a second: below 0.7 V is the GND side, above 2.3 V the 3V3 side, anything between is centre, and a position must hold for 50 ms before the page changes. If left and right come out swapped, swap the two outer wires (a toggle's lever connects the pin on the <i>opposite</i> side), or set <code>SWITCH_REVERSED</code> in the firmware.</p>
+<p>Check yours first: with the lever in the middle, the multimeter must show no continuity from the middle pin to either outer pin. If one side always connects, it's an ON‑ON switch (MTS‑102) with only two positions.</p>
+</div>
+<div>
+<h2>Check as you build</h2>
+<ol>
+<li>ESP32 + shifter + LCD: "RetroMeter" appears on power‑up.</li>
+<li>Add DAC A, multimeter on OUT, send <code>R 1 2048</code>: about 2.5 V.</li>
+<li>Add DAC B and C: <code>R 2 …</code> and <code>R 3 …</code> move only their own output.</li>
+<li>Connect meters, send <code>R 1 2867</code> (70 %), set the trimmer so the needle points at 70. Repeat for 2 and 3.</li>
+<li>Add the 2N2222 and the four backlight LEDs: <code>F 255</code> lights all four, <code>F 0</code> turns them off. Add the disk LED: <code>D 1000</code> makes it flicker.</li>
+<li>Add the page switch: Serial Monitor prints <code>PAGE 0</code>, <code>PAGE 1</code>, <code>PAGE 2</code> as you flip it.</li>
+</ol>
+</div>
+<div>
+<h2>Shared I2C bus and pull‑ups</h2>
+<p>All three DACs and the LCD share SDA and SCL: that's normal for I2C. The one catch is pull‑ups: every board has its own, and in parallel they get too strong. Keep the pull‑ups on the LCD backpack and one DAC, and remove them (two small resistors by SDA/SCL, often marked 472 or 103) on the other two DACs. Keep the I2C wires under about 30 cm.</p>
+<p>The level shifter stays: the ESP32‑C3 pins are 3.3 V only, and the boards' pull‑ups would otherwise put 5 V on them.</p>
+<p>Put a 100 µF electrolytic and a 100 nF ceramic between 5V and GND after the fuse. Don't go bigger: a large capacitor makes a current spike when the cable is plugged in.</p>
+</div>
+</div></section>
+
+<script>
+{
+const NETS=[["usb","USB cable"],["v5","5V"],["v33","3V3"],["gnd","GND"],["sda","SDA"],["scl","SCL"],["selb","SEL B"],["selc","SEL C"],["out","Meter drive"],["pwm","PWM"],["fil","Backlight LEDs"],["disk","Disk LED"],["sw","Page switch"]];
+const col=n=>`var(--${n})`;
+const P=[];
+const wire=(n,pts,w)=>P.push(`<polyline data-n="${n}" points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col(n)}" stroke-width="${w||3}" stroke-linejoin="round" stroke-linecap="round"/>`);
+const dot=(n,x,y)=>P.push(`<circle data-n="${n}" cx="${x}" cy="${y}" r="5" fill="${col(n)}"/>`);
+const txt=(x,y,s,o={})=>P.push(`<text x="${x}" y="${y}" font-size="${o.fs||13}" text-anchor="${o.a||'start'}" fill="${o.c||'var(--ink)'}" font-weight="${o.w||400}" ${o.n?`data-n="${o.n}"`:''}>${s}</text>`);
+const box=(x,y,w,h)=>P.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--box)" stroke="var(--ink)" stroke-width="2"/>`);
+const v5=(x,y)=>{P.push(`<g data-n="v5" stroke="var(--v5)" stroke-width="3"><line x1="${x}" y1="${y}" x2="${x}" y2="${y-16}"/><line x1="${x-11}" y1="${y-16}" x2="${x+11}" y2="${y-16}"/></g>`);txt(x,y-22,"5V",{a:"middle",c:"var(--v5)",w:600,n:"v5"})};
+const gnd=(x,y)=>P.push(`<g data-n="gnd" stroke="var(--gnd)" stroke-width="3"><line x1="${x}" y1="${y}" x2="${x}" y2="${y+12}"/><line x1="${x-11}" y1="${y+12}" x2="${x+11}" y2="${y+12}"/><line x1="${x-7}" y1="${y+18}" x2="${x+7}" y2="${y+18}"/><line x1="${x-3}" y1="${y+24}" x2="${x+3}" y2="${y+24}"/></g>`);
+const pinL=(x,y,s)=>{P.push(`<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="var(--ink)"/>`);txt(x+10,y+4,s)};
+const pinR=(x,y,s)=>{P.push(`<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="var(--ink)"/>`);txt(x-10,y+4,s,{a:"end"})};
+const res=(n,x1,y,x2,lab,below)=>{P.push(`<rect data-n="${n}" x="${x1}" y="${y-8}" width="${x2-x1}" height="16" rx="2" fill="var(--box)" stroke="${col(n)}" stroke-width="2.5"/>`);txt((x1+x2)/2,below?y+26:y-14,lab,{a:"middle",fs:12})};
+
+/* PC + USB */
+box(14,460,60,80);txt(44,505,"PC",{a:"middle",w:600,fs:15});
+wire("usb",[[74,500],[104,500]],7);
+txt(20,445,"USB 5V + data",{fs:12,c:"var(--mute)"});
+
+/* ESP32-C3 */
+box(110,290,170,460);
+P.push(`<rect x="100" y="486" width="14" height="28" rx="3" fill="var(--ink)"/>`);
+txt(124,316,"ESP32-C3",{w:600,fs:15});txt(124,334,"Super Mini",{c:"var(--mute)"});
+[[330,"5V"],[440,"3V3"],[510,"GPIO5"],[545,"GPIO6"],[580,"GPIO3"],[615,"GPIO0"],[660,"GPIO7"],[690,"GPIO1"],[720,"GND"]].forEach(([y,s])=>pinR(280,y,s));
+txt(124,520,"USB-C",{fs:12,c:"var(--mute)"});
+wire("v5",[[280,330],[295,330]]);res("v5",295,330,345,"PTC 0.5A");wire("v5",[[345,330],[370,330]]);v5(370,330);
+pinL(110,590,"GPIO10");
+wire("disk",[[110,590],[70,590],[70,610]]);
+P.push(`<rect data-n="disk" x="63" y="610" width="14" height="40" rx="2" fill="var(--box)" stroke="var(--disk)" stroke-width="2.5"/>`);
+wire("disk",[[70,650],[70,665]]);
+P.push(`<g data-n="disk" stroke="var(--disk)" stroke-width="2.5" fill="var(--disk)"><polygon points="60,665 80,665 70,681"/><line x1="60" y1="681" x2="80" y2="681"/><line x1="70" y1="681" x2="70" y2="695"/><line x1="84" y1="668" x2="94" y2="660"/><line x1="86" y1="676" x2="96" y2="668"/></g>`);
+gnd(70,695);
+txt(56,634,"330Ω",{a:"end",fs:11});txt(56,672,"disk",{a:"end",fs:11,c:"var(--disk)",w:600,n:"disk"});txt(56,686,"LED",{a:"end",fs:11,c:"var(--disk)",w:600,n:"disk"});
+wire("gnd",[[280,720],[310,720]]);gnd(310,720);
+wire("v33",[[280,440],[420,440]]);txt(350,432,"3V3",{a:"middle",fs:12,c:"var(--v33)",n:"v33"});
+wire("sda",[[280,510],[420,510]]);wire("scl",[[280,545],[420,545]]);
+wire("selb",[[280,580],[420,580]]);wire("selc",[[280,615],[420,615]]);
+
+/* Level shifter */
+box(420,410,150,230);
+txt(495,398,"Level shifter · BSS138",{a:"middle",w:600});
+[[440,"LV"],[510,"LV1"],[545,"LV2"],[580,"LV3"],[615,"LV4"]].forEach(([y,s])=>pinL(420,y,s));
+[[440,"HV"],[510,"HV1"],[545,"HV2"],[580,"HV3"],[615,"HV4"]].forEach(([y,s])=>pinR(570,y,s));
+txt(495,478,"3.3V ⇄ 5V",{a:"middle",fs:12,c:"var(--mute)"});
+pinL(495,640,"");gnd(495,640);
+wire("v5",[[570,440],[600,440]]);v5(600,440);
+
+/* I2C buses */
+wire("sda",[[570,510],[630,510]]);wire("scl",[[570,545],[650,545]]);
+wire("sda",[[740,120],[630,120],[630,650],[740,650]]);
+wire("scl",[[740,145],[650,145],[650,675],[740,675]]);
+wire("sda",[[630,310],[740,310]]);wire("sda",[[630,500],[740,500]]);
+wire("scl",[[650,335],[740,335]]);wire("scl",[[650,525],[740,525]]);
+[[630,310],[630,500],[630,510]].forEach(p=>dot("sda",...p));
+[[650,335],[650,525],[650,545]].forEach(p=>dot("scl",...p));
+wire("selb",[[570,580],[680,580],[680,365],[740,365]]);
+wire("selc",[[570,615],[700,615],[700,555],[740,555]]);
+txt(633,104,"SDA",{fs:12,c:"var(--sda)",w:600,n:"sda"});txt(653,88,"SCL",{fs:12,c:"var(--scl)",w:600,n:"scl"});
+
+/* DACs */
+const dacs=[["A",90,"always 0x60"],["B",280,"A0 = SEL B"],["C",470,"A0 = SEL C"]];
+dacs.forEach(([k,y,sub])=>{
+  box(740,y,140,110);
+  pinL(740,y+30,"SDA");pinL(740,y+55,"SCL");pinL(740,y+85,"A0");pinR(880,y+55,"OUT");
+  txt(800,y+24,"MCP4725 "+k,{w:600,fs:12});txt(800,y+100,sub,{fs:11,c:"var(--mute)"});
+  wire("v5",[[810,y],[810,y-2]]);v5(810,y);gnd(810,y+110);
+});
+wire("gnd",[[740,175],[718,175]]);gnd(718,175);
+
+/* Meters */
+const meters=[[145,"Meter 1 · CPU %",.12],[335,"Meter 2 · RAM %",.54],[525,"Meter 3 · GPU %",.41]];
+meters.forEach(([y,lab,v])=>{
+  wire("out",[[880,y],[900,y]]);res("out",900,y,950,"8.2k");
+  wire("out",[[950,y],[965,y]]);res("out",965,y,1015,"2k trim",true);
+  P.push(`<g data-n="out" stroke="var(--out)" stroke-width="2"><line x1="970" y1="${y+13}" x2="1010" y2="${y-13}"/><polyline points="1001,${y-13} 1010,${y-13} 1010,${y-4}" fill="none"/></g>`);
+  wire("out",[[1015,y],[1080,y]]);dot("out",1050,y);txt(1068,y-6,"+",{fs:15,w:600});
+  P.push(`<g data-n="gnd" stroke="var(--ink)" stroke-width="2" fill="var(--ink)"><line x1="1050" y1="${y}" x2="1050" y2="${y+19}"/><line x1="1041" y1="${y+19}" x2="1059" y2="${y+19}"/><polygon points="1050,${y+20} 1042,${y+33} 1058,${y+33}"/><line x1="1050" y1="${y+33}" x2="1050" y2="${y+50}"/></g>`);
+  txt(1037,y+30,"1N4148",{a:"end",fs:10,c:"var(--mute)"});
+  wire("gnd",[[1080,y+50],[1050,y+50]]);dot("gnd",1050,y+50);gnd(1050,y+50);txt(1068,y+46,"−",{fs:15,w:600});
+  P.push(`<rect x="1080" y="${y-30}" width="140" height="100" rx="10" fill="var(--box)" stroke="var(--ink)" stroke-width="2"/>`);
+  const cx=1150,cy=y+55,r=58,a0=-140,a1=-40;
+  const pt=(a,rr)=>[cx+rr*Math.cos(a*Math.PI/180),cy+rr*Math.sin(a*Math.PI/180)];
+  const [sx,sy]=pt(a0,r),[ex,ey]=pt(a1,r),[rx,ry]=pt(-62,r);
+  P.push(`<path d="M${sx} ${sy} A${r} ${r} 0 0 1 ${ex} ${ey}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`);
+  P.push(`<path d="M${rx} ${ry} A${r} ${r} 0 0 1 ${ex} ${ey}" fill="none" stroke="var(--v5)" stroke-width="4"/>`);
+  for(let i=0;i<=10;i++){const a=a0+(a1-a0)*i/10,[x1,y1]=pt(a,r),[x2,y2]=pt(a,r-(i%5?6:10));P.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="1.5"/>`)}
+  const [nx,ny]=pt(a0+(a1-a0)*v,r+4);
+  P.push(`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="var(--out)" stroke-width="2.5" stroke-linecap="round" data-n="out"/><circle cx="${cx}" cy="${cy}" r="4" fill="var(--ink)"/>`);
+  txt(1150,y+64,"500µA · 396Ω",{a:"middle",fs:10,c:"var(--mute)"});
+  txt(1150,y+90,lab,{a:"middle",fs:12,w:600});
+});
+
+/* LCD */
+box(740,620,240,130);
+pinL(740,650,"SDA");pinL(740,675,"SCL");
+P.push(`<rect x="806" y="636" width="160" height="52" rx="4" fill="#8fbf3a" stroke="var(--ink)" stroke-width="1.5"/>`);
+txt(814,657,"CPU 62° GPU 55°C",{fs:13,c:"#1d3008",w:600});txt(814,679,"NVMe 41°C",{fs:13,c:"#1d3008",w:600});
+txt(806,712,"LCD 1602 + HW-61",{fs:12,w:600});txt(806,730,"I2C 0x27 or 0x3F",{fs:11,c:"var(--mute)"});
+wire("v5",[[940,620],[940,618]]);v5(940,620);gnd(800,750);
+
+/* PWR light: always on, 5V rail -> 150R to 220R -> LED -> GND */
+v5(70,850);wire("v5",[[70,850],[70,858]]);
+P.push(`<rect data-n="v5" x="63" y="858" width="14" height="36" rx="2" fill="var(--box)" stroke="var(--v5)" stroke-width="2.5"/>`);
+wire("v5",[[70,894],[70,905]]);
+P.push(`<g data-n="v5" stroke="var(--v5)" stroke-width="2.5" fill="var(--v5)"><polygon points="60,905 80,905 70,921"/><line x1="60" y1="921" x2="80" y2="921"/><line x1="70" y1="921" x2="70" y2="935"/><line x1="84" y1="908" x2="94" y2="900"/><line x1="86" y1="916" x2="96" y2="908"/></g>`);
+gnd(70,935);
+txt(56,873,"150 to",{a:"end",fs:11});txt(56,887,"220Ω",{a:"end",fs:11});txt(56,912,"PWR",{a:"end",fs:11,c:"var(--v5)",w:600,n:"v5"});txt(56,926,"LED",{a:"end",fs:11,c:"var(--v5)",w:600,n:"v5"});
+
+/* Backlight: 4 LEDs in parallel, each with its own 100R, low-side 2N2222 */
+txt(40,792,"Backlight LEDs",{w:600,fs:14});
+wire("v5",[[180,815],[180,929]]);v5(180,815);
+["Logo","CPU meter","GPU meter","RAM meter"].forEach((l,i)=>{
+  const y=815+i*38;
+  wire("v5",[[180,y],[215,y]]);if(i<3)dot("v5",180,y);
+  res("fil",215,y,260,"100Ω");
+  wire("fil",[[260,y],[450,y]]);
+  P.push(`<g data-n="fil" stroke="var(--fil)" stroke-width="2.5" fill="var(--fil)"><polygon points="290,${y-10} 290,${y+10} 306,${y}"/><line x1="307" y1="${y-10}" x2="307" y2="${y+10}"/><line x1="298" y1="${y-13}" x2="306" y2="${y-21}"/><line x1="306" y1="${y-10}" x2="314" y2="${y-18}"/></g>`);
+  txt(326,y-7,l,{fs:12});if(i<3)dot("fil",450,y);
+});
+wire("fil",[[450,815],[450,929]]);
+wire("fil",[[450,834],[556,834],[556,852]]);dot("fil",450,834);
+txt(461,826,"joined LED (−)",{fs:11,c:"var(--mute)"});
+P.push(`<g stroke="var(--ink)" stroke-width="2.5" fill="none"><circle cx="566" cy="870" r="21" stroke-width="1.5"/><line x1="568" y1="857" x2="568" y2="883" stroke-width="3.5"/><polyline points="556,852 568,864"/><polyline points="568,876 556,888"/></g><polygon points="556,888 558,879 565,885" fill="var(--ink)"/>`);
+wire("gnd",[[556,888],[556,910]]);gnd(556,910);
+txt(550,846,"C",{a:"end",fs:11,c:"var(--mute)"});txt(550,904,"E",{a:"end",fs:11,c:"var(--mute)"});txt(600,862,"B",{fs:11,c:"var(--mute)"});
+txt(540,874,"2N2222",{a:"end",fs:11,w:600});
+wire("pwm",[[280,660],[330,660],[330,770],[660,770],[660,870],[640,870]]);
+res("pwm",600,870,640,"470Ω");
+wire("pwm",[[600,870],[568,870]]);dot("pwm",588,870);
+wire("pwm",[[588,870],[588,885]]);
+P.push(`<rect data-n="pwm" x="581" y="885" width="14" height="34" rx="2" fill="var(--box)" stroke="var(--pwm)" stroke-width="2.5"/>`);
+txt(600,906,"10k",{fs:11});gnd(588,919);
+txt(420,762,"GPIO7 PWM",{fs:12,c:"var(--pwm)",w:600,n:"pwm"});
+
+/* LCD page switch: ON-OFF-ON toggle on one ADC pin */
+{
+const s33=(x,y)=>{P.push(`<g data-n="v33" stroke="var(--v33)" stroke-width="3"><line x1="${x}" y1="${y}" x2="${x}" y2="${y-14}"/><line x1="${x-11}" y1="${y-14}" x2="${x+11}" y2="${y-14}"/></g>`);txt(x,y-20,"3V3",{a:"middle",c:"var(--v33)",w:600,fs:12,n:"v33"})};
+const vres=(x,y1,y2)=>P.push(`<rect data-n="sw" x="${x-7}" y="${y1}" width="14" height="${y2-y1}" rx="2" fill="var(--box)" stroke="var(--sw)" stroke-width="2.5"/>`);
+const N=[820,880];                                   /* divider node */
+wire("sw",[[280,690],[690,690],[690,880],[1000,880]]);
+txt(420,682,"GPIO1 · ADC",{fs:12,c:"var(--sw)",w:600,n:"sw"});
+txt(706,872,"0 / 1.65 / 3.3 V",{fs:11,c:"var(--mute)"});
+s33(820,820);vres(820,820,856);wire("sw",[[820,856],[820,880]]);txt(834,844,"10k",{fs:11});
+wire("sw",[[820,880],[820,900]]);vres(820,900,936);gnd(820,936);txt(834,924,"10k",{fs:11});
+dot("sw",...N);dot("sw",890,880);
+wire("sw",[[890,880],[890,902]]);
+P.push(`<g data-n="sw" stroke="var(--sw)" stroke-width="3"><line x1="878" y1="902" x2="902" y2="902"/><line x1="878" y1="909" x2="902" y2="909"/></g>`);
+wire("gnd",[[890,909],[890,926]]);gnd(890,926);txt(906,912,"100n",{fs:11});
+/* switch: common in the middle pin, one throw to 3V3, the other to GND */
+P.push(`<g data-n="sw" stroke="var(--sw)" stroke-width="2.5" fill="var(--box)">
+<circle cx="1000" cy="880" r="5"/><circle cx="1060" cy="845" r="5"/><circle cx="1060" cy="915" r="5"/>
+<line x1="1004" y1="878" x2="1050" y2="880" stroke-width="3.5"/></g>`);
+P.push(`<rect x="980" y="826" width="102" height="108" rx="8" fill="none" stroke="var(--mute)" stroke-width="1.2" stroke-dasharray="5 4"/>`);
+wire("v33",[[1065,845],[1110,845],[1110,830]]);s33(1110,830);
+wire("gnd",[[1065,915],[1110,915],[1110,926]]);gnd(1110,926);
+txt(984,950,"ON-OFF-ON toggle",{fs:11,c:"var(--mute)"});
+txt(1000,902,"common",{a:"middle",fs:10,c:"var(--mute)"});
+txt(1132,858,"→ power page",{fs:12,w:600,c:"var(--sw)",n:"sw"});
+txt(1132,884,"open → temps",{fs:12,w:600,c:"var(--sw)",n:"sw"});
+txt(1132,920,"→ network page",{fs:12,w:600,c:"var(--sw)",n:"sw"});
+txt(910,806,"LCD page switch",{w:600,fs:14});
+}
+
+const svg=document.getElementById("sch");
+svg.innerHTML=P.join("");
+
+/* legend + focus */
+const lg=document.getElementById("legend");
+lg.innerHTML=NETS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="false"><i style="background:${col(k)}"></i>${l}</button>`).join("");
+let cur=null;
+const apply=()=>{
+  svg.querySelectorAll("[data-n]").forEach(e=>e.classList.toggle("dim",!!cur&&e.dataset.n!==cur));
+  lg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===cur));
+};
+lg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=cur===b.dataset.k?null:b.dataset.k;apply()});
+
+/* tables */
+const pins=[["5V","Through 0.5A PTC fuse → shifter HV, DACs, LCD, 4 backlight LED resistors (100Ω each), PWR LED (150 to 220Ω, always on), 100µF cap","v5"],["3V3","Shifter LV","v33"],["GND","Everything's ground","gnd"],["GPIO5","Shifter LV1 → SDA bus","sda"],["GPIO6","Shifter LV2 → SCL bus","scl"],["GPIO3","Shifter LV3 → DAC B A0","selb"],["GPIO0","Shifter LV4 → DAC C A0","selc"],["GPIO7","470Ω → 2N2222 base (10k base → GND)","pwm"],["GPIO10","330Ω → disk LED → GND","disk"],["GPIO1","Page switch: 10k to 3V3, 10k to GND, 100nF to GND, switch middle pin","sw"]];
+document.getElementById("pins").innerHTML=pins.map(([p,t,n])=>`<tr><td><b>${p}</b></td><td>${t}</td><td><span class="sw" style="background:${col(n)}"></span>${NETS.find(x=>x[0]===n)[1]}</td></tr>`).join("");
+const sel=[["DAC A (meter 1, CPU)","HIGH","HIGH","0x60"],["DAC B (meter 2, RAM)","HIGH","LOW","0x61"],["DAC C (meter 3, GPU)","LOW","HIGH","0x61"]];
+const bud=[["ESP32-C3 Super Mini","30 mA","60 mA"],["LCD backlight + logic","25 mA","60 mA"],["3 DACs, LCD backpack, shifter","2 mA","3 mA"],["3 meters at full scale","1.5 mA","1.8 mA"],["4 backlight LEDs (100 Ω each)","70 mA","95 mA"],["PWR LED (red, 150 Ω)","19 mA","22 mA"],["Disk LED","4 mA","4 mA"]];
+document.getElementById("budget").innerHTML=bud.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+document.getElementById("sel").innerHTML=sel.map(r=>`<tr>${r.map((c,i)=>`<td>${i?`<code>${c}</code>`:c}</td>`).join("")}</tr>`).join("");
+}
+</script>
+</body>
+</html>

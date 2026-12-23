@@ -1,0 +1,17 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Panel screw" {
+  material "1018 steel"
+  color "#c9c9c4"
+  bought
+  designation "Pan head wood screw 2.9 x 9.5, cross recess"
+
+  sketch head_half on xz { half = path([0, 0], line([2.7, 0]), line([2.7, 0.6]), arc([0, 2.1], through: [1.6, 1.6])) }
+  head = revolve(head_half, axis: y)
+  sketch shank_half on xz { half = polygon([[0, 0.2], [1.2, 0.2], [1.2, -7.5], [0, -9.5]]) }
+  shank = revolve(shank_half, axis: y)
+  // Cross for the driver.
+  sketch cross_plan on xy(2.2) { cross = rect(3, 0.7) + rect(0.7, 3) }
+  recess = cut(cross_plan, depth: 1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

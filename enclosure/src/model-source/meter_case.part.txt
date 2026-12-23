@@ -1,0 +1,22 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Meter case" {
+  material "Polystyrene" (density: 0.00105 g/mm3)
+  color "#dfe3e4"
+  bought
+  designation "VU meter, 500 uA, about 40 x 41 mm"
+
+  // rough: the body's size is judged from the photo of the panel's back.
+  param width: length = 40 in 36..45 "Meter width"
+  param height: length = 41 in 36..46 "Meter height"
+  param depth: length = 11 in 9..16 "Meter depth"
+  sketch plan on xy(-depth) { outline = rect(width, height, center: [0, -1.8], corner: 1.5) }
+  body = extrude(plan, depth)
+  // The clear front is left open, so the dial shows.
+  hollow = shell(open: body.top, wall: 0.8)
+  // The coil's magnet behind the case.
+  sketch magnet_plan on body.bottom { magnet = circle(d: 22, center: [0, 10.6]) }
+  magnet = extrude(magnet_plan, 11)
+  magnet_rim = fillet(edges(magnet.end), 2.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

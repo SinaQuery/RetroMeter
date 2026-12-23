@@ -1,0 +1,11 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "USB-C shell" {
+  material "304 stainless"
+  color "#c4c6c8"
+  bought
+  // The metal sleeve inside the socket, a standard USB-C size.
+  sketch plan on xy(-6) { sleeve = rect(8.94, 3.2, corner: 1.58) - rect(8.34, 2.56, corner: 1.27) }
+  sleeve = extrude(plan, 8.1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

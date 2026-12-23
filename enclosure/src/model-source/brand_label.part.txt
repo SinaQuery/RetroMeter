@@ -1,0 +1,11 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Brand label" {
+  material "Paper" (density: 0.0009 g/mm3)
+  color "#F1E8D0"
+  made by cut then glue
+  // Backing of the owner's own printed label, 56 x 16.
+  sketch plan on xy { outline = rect(56, 16, corner: 0.8) }
+  sheet = extrude(plan, 0.4)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

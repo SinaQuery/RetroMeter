@@ -1,0 +1,279 @@
+<!-- RetroMeter. Creator: Sina Jahanbakhsh -->
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RetroMeter" Width="1020" Height="780" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen" Background="#16181B" Foreground="#ECE7DD"
+        FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Panel" Color="#1F2226"/>
+    <SolidColorBrush x:Key="Field" Color="#2A2E33"/>
+    <SolidColorBrush x:Key="Line" Color="#3B4047"/>
+    <SolidColorBrush x:Key="Ink" Color="#ECE7DD"/>
+    <SolidColorBrush x:Key="Quiet" Color="#A9A79F"/>
+    <SolidColorBrush x:Key="Amber" Color="#F0A53C"/>
+
+    <Style TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Ink}"/></Style>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="{StaticResource Panel}"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="20,16,20,18"/>
+    </Style>
+    <Style x:Key="Head" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="FontSize" Value="17"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+    <Style x:Key="Note" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource Quiet}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Focus"><Setter Property="Control.Template"><Setter.Value><ControlTemplate>
+      <Rectangle Stroke="#F0A53C" StrokeThickness="2" RadiusX="6" RadiusY="6" Margin="-3"/>
+    </ControlTemplate></Setter.Value></Setter></Style>
+
+    <Style x:Key="Chip" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Margin" Value="0,0,8,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border x:Name="b" Background="{StaticResource Field}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6" Padding="13,7">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#6A6F76"/></Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="b" Property="Background" Value="{StaticResource Amber}"/>
+              <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Amber}"/>
+              <Setter Property="Foreground" Value="#1B1509"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="b" Background="{StaticResource Field}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6" Padding="13,7">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#6A6F76"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,0,10"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="CheckBox">
+          <StackPanel Orientation="Horizontal" Background="Transparent">
+            <Border x:Name="b" Width="20" Height="20" CornerRadius="4" Background="{StaticResource Field}" BorderBrush="#6A6F76" BorderThickness="1" VerticalAlignment="Center">
+              <Path x:Name="tick" Data="M4,9 L8,13 L15,5" Stroke="#1B1509" StrokeThickness="2.4" Visibility="Hidden"/>
+            </Border>
+            <ContentPresenter Margin="10,0,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
+              <Setter TargetName="b" Property="Background" Value="{StaticResource Amber}"/>
+              <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Amber}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="{StaticResource Field}"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="CaretBrush" Value="{StaticResource Ink}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="TextBox">
+          <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6">
+            <ScrollViewer x:Name="PART_ContentHost" Margin="8,6"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Amber}"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="ComboBoxItem">
+          <Border x:Name="b" Background="Transparent" Padding="12,5"><ContentPresenter/></Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="b" Property="Background" Value="#40454C"/></Trigger>
+            <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="{StaticResource Amber}"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="MaxDropDownHeight" Value="380"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="ComboBox">
+          <Grid>
+            <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+              <ToggleButton.Template>
+                <ControlTemplate TargetType="ToggleButton">
+                  <Border x:Name="b" Background="{StaticResource Field}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6">
+                    <Path Data="M0,0 L5,5 L10,0" Stroke="#A9A79F" StrokeThickness="1.6" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,11,0"/>
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#6A6F76"/></Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </ToggleButton.Template>
+            </ToggleButton>
+            <ContentPresenter IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" Margin="11,7,28,7" VerticalAlignment="Center"/>
+            <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False">
+              <Border Background="#26292E" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6" Margin="0,3,0,0"
+                      MinWidth="{TemplateBinding ActualWidth}" MaxWidth="420" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                <ScrollViewer Margin="0,5"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+              </Border>
+            </Popup>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+
+    <Style TargetType="Slider">
+      <Setter Property="Height" Value="26"/>
+      <Setter Property="IsMoveToPointEnabled" Value="True"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Slider">
+          <Grid Background="Transparent">
+            <Border Height="4" CornerRadius="2" Background="#454A52" VerticalAlignment="Center"/>
+            <Track x:Name="PART_Track">
+              <Track.DecreaseRepeatButton>
+                <RepeatButton Command="Slider.DecreaseLarge" Focusable="False"><RepeatButton.Template><ControlTemplate>
+                  <Grid Background="Transparent"><Border Height="4" CornerRadius="2" Background="#F0A53C" VerticalAlignment="Center"/></Grid>
+                </ControlTemplate></RepeatButton.Template></RepeatButton>
+              </Track.DecreaseRepeatButton>
+              <Track.Thumb>
+                <Thumb><Thumb.Template><ControlTemplate><Ellipse Width="18" Height="18" Fill="#ECE7DD"/></ControlTemplate></Thumb.Template></Thumb>
+              </Track.Thumb>
+              <Track.IncreaseRepeatButton>
+                <RepeatButton Command="Slider.IncreaseLarge" Focusable="False"><RepeatButton.Template><ControlTemplate><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton>
+              </Track.IncreaseRepeatButton>
+            </Track>
+          </Grid>
+          <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger></ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="24,18,24,24">
+      <DockPanel Margin="0,0,0,14">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Ellipse x:Name="StatusDot" Width="10" Height="10" Fill="#8A8A84" Margin="0,2,8,0"/>
+          <TextBlock x:Name="StatusText" AutomationProperties.LiveSetting="Polite" Text="Starting..."/>
+        </StackPanel>
+        <!-- The brand plate from meter-faces\retrometer-A4-faces-and-labels.svg, in its millimetres, without crop marks -->
+        <Viewbox Height="68" HorizontalAlignment="Left" AutomationProperties.Name="Sina RetroMETER">
+          <Canvas Width="56" Height="16">
+            <Canvas.RenderTransform><TranslateTransform X="-14" Y="-225"/></Canvas.RenderTransform>
+            <Path Fill="#F1E8D0" Data="M14.8 225 H69.2 A0.8 0.8 0 0 1 70 225.8 V240.2 A0.8 0.8 0 0 1 69.2 241 H14.8 A0.8 0.8 0 0 1 14 240.2 V225.8 A0.8 0.8 0 0 1 14.8 225 Z"/>
+            <Path Stroke="#1B1B1B" StrokeThickness="0.18" Data="M15.4 225.9 H68.6 A0.5 0.5 0 0 1 69.1 226.4 V239.6 A0.5 0.5 0 0 1 68.6 240.1 H15.4 A0.5 0.5 0 0 1 14.9 239.6 V226.4 A0.5 0.5 0 0 1 15.4 225.9 Z"/>
+            <Path Fill="#C4262E" Data="M38.711 228.832V228.746Q38.711 228.73 38.723 228.718Q38.734 228.707 38.751 228.707H39.05Q39.066 228.707 39.078 228.718Q39.089 228.73 39.089 228.746V228.812Q39.089 228.94 39.153 229.019Q39.217 229.098 39.319 229.098Q39.421 229.098 39.487 229.024Q39.552 228.95 39.552 228.828Q39.552 228.743 39.516 228.68Q39.48 228.618 39.414 228.562Q39.349 228.506 39.204 228.401Q39.04 228.283 38.94 228.191Q38.839 228.099 38.772 227.969Q38.705 227.839 38.705 227.668Q38.705 227.396 38.869 227.235Q39.033 227.074 39.303 227.074Q39.575 227.074 39.743 227.243Q39.911 227.412 39.911 227.691V227.77Q39.911 227.787 39.899 227.798Q39.888 227.81 39.871 227.81H39.575Q39.559 227.81 39.548 227.798Q39.536 227.787 39.536 227.77V227.685Q39.536 227.557 39.472 227.48Q39.408 227.402 39.303 227.402Q39.204 227.402 39.142 227.473Q39.079 227.544 39.079 227.668Q39.079 227.787 39.147 227.869Q39.214 227.951 39.411 228.096Q39.612 228.243 39.713 228.337Q39.815 228.431 39.871 228.542Q39.927 228.654 39.927 228.809Q39.927 229.088 39.759 229.257Q39.592 229.426 39.319 229.426Q39.046 229.426 38.879 229.262Q38.711 229.098 38.711 228.832ZM40.744 227.258Q40.744 227.156 40.81 227.09Q40.875 227.024 40.977 227.024Q41.079 227.024 41.143 227.09Q41.207 227.156 41.207 227.258Q41.207 227.36 41.141 227.425Q41.076 227.491 40.977 227.491Q40.875 227.491 40.81 227.425Q40.744 227.36 40.744 227.258ZM40.79 229.361V227.76Q40.79 227.744 40.801 227.733Q40.813 227.721 40.829 227.721H41.132Q41.148 227.721 41.16 227.733Q41.171 227.744 41.171 227.76V229.361Q41.171 229.377 41.16 229.389Q41.148 229.4 41.132 229.4H40.829Q40.813 229.4 40.801 229.389Q40.79 229.377 40.79 229.361ZM43.236 228.243V229.361Q43.236 229.377 43.225 229.389Q43.213 229.4 43.197 229.4H42.895Q42.878 229.4 42.867 229.389Q42.855 229.377 42.855 229.361V228.273Q42.855 228.155 42.806 228.089Q42.757 228.023 42.665 228.023Q42.569 228.023 42.517 228.092Q42.464 228.161 42.464 228.283V229.361Q42.464 229.377 42.453 229.389Q42.441 229.4 42.425 229.4H42.123Q42.106 229.4 42.095 229.389Q42.083 229.377 42.083 229.361V227.76Q42.083 227.744 42.095 227.733Q42.106 227.721 42.123 227.721H42.425Q42.441 227.721 42.453 227.733Q42.464 227.744 42.464 227.76V227.826Q42.464 227.836 42.473 227.838Q42.481 227.839 42.491 227.826Q42.602 227.695 42.803 227.695Q43.016 227.695 43.126 227.838Q43.236 227.981 43.236 228.243ZM45.279 228.243V229.361Q45.279 229.377 45.267 229.389Q45.256 229.4 45.239 229.4H44.937Q44.921 229.4 44.909 229.389Q44.898 229.377 44.898 229.361V229.298Q44.898 229.288 44.891 229.285Q44.885 229.282 44.878 229.292Q44.763 229.426 44.543 229.426Q44.356 229.426 44.213 229.32Q44.07 229.213 44.07 228.93Q44.07 228.634 44.242 228.51Q44.415 228.385 44.71 228.385H44.881Q44.898 228.385 44.898 228.368V228.283Q44.898 228.165 44.839 228.094Q44.779 228.023 44.691 228.023Q44.622 228.023 44.576 228.068Q44.53 228.112 44.52 228.188Q44.517 228.227 44.477 228.227H44.158Q44.119 228.227 44.122 228.188Q44.139 227.964 44.298 227.829Q44.457 227.695 44.697 227.695Q44.957 227.695 45.118 227.846Q45.279 227.997 45.279 228.243ZM44.898 228.874V228.687Q44.898 228.671 44.881 228.671H44.71Q44.599 228.671 44.53 228.731Q44.461 228.792 44.461 228.907Q44.461 229.009 44.513 229.06Q44.566 229.111 44.648 229.111Q44.747 229.111 44.822 229.048Q44.898 228.986 44.898 228.874Z"/>
+            <Path Fill="#1B1B1B" Data="M25.021 237.829 24.206 235.19Q24.197 235.163 24.17 235.163H23.55Q23.515 235.163 23.515 235.199V237.811Q23.515 237.9 23.426 237.9H22.753Q22.665 237.9 22.665 237.811V231.789Q22.665 231.7 22.753 231.7H24.339Q24.79 231.7 25.136 231.921Q25.481 232.143 25.672 232.546Q25.862 232.949 25.862 233.463Q25.862 234.021 25.632 234.432Q25.402 234.844 25.003 235.03Q24.976 235.057 24.985 235.083L25.889 237.803L25.898 237.838Q25.898 237.9 25.818 237.9H25.127Q25.047 237.9 25.021 237.829ZM23.515 232.471V234.455Q23.515 234.49 23.55 234.49H24.206Q24.569 234.49 24.79 234.211Q25.012 233.932 25.012 233.471Q25.012 232.993 24.79 232.714Q24.569 232.435 24.206 232.435H23.55Q23.515 232.435 23.515 232.471ZM29.646 235.996H27.644Q27.609 235.996 27.609 236.031V236.509Q27.609 236.828 27.786 237.032Q27.963 237.236 28.247 237.236Q28.495 237.236 28.663 237.085Q28.831 236.935 28.876 236.695Q28.902 236.625 28.973 236.625L29.628 236.66Q29.673 236.66 29.695 236.687Q29.717 236.713 29.708 236.749Q29.646 237.324 29.27 237.648Q28.893 237.971 28.247 237.971Q27.565 237.971 27.162 237.59Q26.759 237.209 26.759 236.571V234.729Q26.759 234.1 27.162 233.711Q27.565 233.321 28.247 233.321Q28.938 233.321 29.336 233.711Q29.735 234.1 29.735 234.729V235.907Q29.735 235.996 29.646 235.996ZM27.609 234.782V235.252Q27.609 235.287 27.644 235.287H28.858Q28.893 235.287 28.893 235.252V234.782Q28.893 234.463 28.716 234.26Q28.539 234.056 28.247 234.056Q27.963 234.056 27.786 234.26Q27.609 234.463 27.609 234.782ZM32.456 234.012H31.836Q31.8 234.012 31.8 234.047V236.536Q31.8 236.89 31.924 237.028Q32.048 237.165 32.314 237.156H32.394Q32.482 237.156 32.482 237.245V237.811Q32.482 237.9 32.394 237.9H32.119Q31.552 237.9 31.265 237.679Q30.977 237.457 30.977 236.837V234.047Q30.977 234.012 30.941 234.012H30.596Q30.507 234.012 30.507 233.923V233.48Q30.507 233.392 30.596 233.392H30.941Q30.977 233.392 30.977 233.356V232.355Q30.977 232.267 31.065 232.267H31.712Q31.8 232.267 31.8 232.355V233.356Q31.8 233.392 31.836 233.392H32.456Q32.544 233.392 32.544 233.48V233.923Q32.544 234.012 32.456 234.012ZM35.558 233.445Q35.62 233.48 35.602 233.56L35.469 234.233Q35.46 234.313 35.363 234.286Q35.248 234.242 35.115 234.242Q35.062 234.242 34.956 234.26Q34.681 234.286 34.499 234.561Q34.318 234.835 34.318 235.225V237.811Q34.318 237.9 34.229 237.9H33.556Q33.468 237.9 33.468 237.811V233.48Q33.468 233.392 33.556 233.392H34.229Q34.318 233.392 34.318 233.48V233.994Q34.318 234.021 34.331 234.025Q34.344 234.029 34.353 234.003Q34.61 233.347 35.177 233.347Q35.398 233.347 35.558 233.445ZM36.33 236.563V234.729Q36.33 234.1 36.738 233.711Q37.145 233.321 37.827 233.321Q38.518 233.321 38.926 233.711Q39.333 234.1 39.333 234.729V236.563Q39.333 237.2 38.926 237.586Q38.518 237.971 37.827 237.971Q37.136 237.971 36.733 237.586Q36.33 237.2 36.33 236.563ZM38.483 236.501V234.782Q38.483 234.463 38.297 234.26Q38.111 234.056 37.827 234.056Q37.544 234.056 37.362 234.26Q37.181 234.463 37.181 234.782V236.501Q37.181 236.828 37.362 237.028Q37.544 237.227 37.827 237.227Q38.111 237.227 38.297 237.028Q38.483 236.828 38.483 236.501Z"/>
+            <Path Fill="#1B1B1B" Data="M43.312 231.7H44.339Q44.384 231.7 44.415 231.731Q44.446 231.762 44.446 231.806V237.794Q44.446 237.838 44.415 237.869Q44.384 237.9 44.339 237.9H43.303Q43.259 237.9 43.228 237.869Q43.197 237.838 43.197 237.794V233.817Q43.197 233.781 43.179 233.781Q43.161 233.781 43.144 233.808L42.453 235.03Q42.408 235.101 42.382 235.101Q42.355 235.101 42.311 235.03L41.62 233.808Q41.602 233.781 41.585 233.781Q41.567 233.781 41.567 233.817V237.794Q41.567 237.838 41.536 237.869Q41.505 237.9 41.461 237.9H40.424Q40.38 237.9 40.349 237.869Q40.318 237.838 40.318 237.794V231.806Q40.318 231.762 40.349 231.731Q40.38 231.7 40.424 231.7H41.443Q41.532 231.7 41.576 231.771L42.364 233.179Q42.391 233.215 42.417 233.179L43.179 231.771Q43.214 231.7 43.312 231.7ZM48.593 232.772H46.742Q46.697 232.772 46.697 232.816V234.215Q46.697 234.26 46.742 234.26H47.804Q47.849 234.26 47.88 234.291Q47.911 234.322 47.911 234.366V235.225Q47.911 235.269 47.88 235.3Q47.849 235.331 47.804 235.331H46.742Q46.697 235.331 46.697 235.376V236.784Q46.697 236.828 46.742 236.828H48.593Q48.637 236.828 48.668 236.859Q48.699 236.89 48.699 236.935V237.794Q48.699 237.838 48.668 237.869Q48.637 237.9 48.593 237.9H45.555Q45.51 237.9 45.479 237.869Q45.448 237.838 45.448 237.794V231.806Q45.448 231.762 45.479 231.731Q45.51 231.7 45.555 231.7H48.593Q48.637 231.7 48.668 231.731Q48.699 231.762 48.699 231.806V232.665Q48.699 232.71 48.668 232.741Q48.637 232.772 48.593 232.772ZM53.121 231.806V232.665Q53.121 232.71 53.09 232.741Q53.059 232.772 53.014 232.772H51.907Q51.863 232.772 51.863 232.816V237.794Q51.863 237.838 51.832 237.869Q51.801 237.9 51.757 237.9H50.72Q50.676 237.9 50.645 237.869Q50.614 237.838 50.614 237.794V232.816Q50.614 232.772 50.57 232.772H49.507Q49.463 232.772 49.432 232.741Q49.401 232.71 49.401 232.665V231.806Q49.401 231.762 49.432 231.731Q49.463 231.7 49.507 231.7H53.014Q53.059 231.7 53.09 231.731Q53.121 231.762 53.121 231.806ZM57.117 232.772H55.266Q55.222 232.772 55.222 232.816V234.215Q55.222 234.26 55.266 234.26H56.329Q56.373 234.26 56.404 234.291Q56.435 234.322 56.435 234.366V235.225Q56.435 235.269 56.404 235.3Q56.373 235.331 56.329 235.331H55.266Q55.222 235.331 55.222 235.376V236.784Q55.222 236.828 55.266 236.828H57.117Q57.162 236.828 57.193 236.859Q57.224 236.89 57.224 236.935V237.794Q57.224 237.838 57.193 237.869Q57.162 237.9 57.117 237.9H54.079Q54.035 237.9 54.004 237.869Q53.973 237.838 53.973 237.794V231.806Q53.973 231.762 54.004 231.731Q54.035 231.7 54.079 231.7H57.117Q57.162 231.7 57.193 231.731Q57.224 231.762 57.224 231.806V232.665Q57.224 232.71 57.193 232.741Q57.162 232.772 57.117 232.772ZM60.423 237.811 59.741 235.367Q59.723 235.331 59.697 235.331H59.396Q59.351 235.331 59.351 235.376V237.794Q59.351 237.838 59.32 237.869Q59.289 237.9 59.245 237.9H58.209Q58.164 237.9 58.133 237.869Q58.102 237.838 58.102 237.794V231.806Q58.102 231.762 58.133 231.731Q58.164 231.7 58.209 231.7H59.998Q60.485 231.7 60.866 231.935Q61.247 232.169 61.455 232.595Q61.663 233.02 61.663 233.569Q61.663 234.091 61.464 234.49Q61.264 234.889 60.91 235.11Q60.892 235.119 60.884 235.132Q60.875 235.145 60.884 235.163L61.698 237.776L61.707 237.811Q61.707 237.9 61.61 237.9H60.547Q60.45 237.9 60.423 237.811ZM59.351 232.816V234.331Q59.351 234.375 59.396 234.375H59.794Q60.069 234.375 60.241 234.158Q60.414 233.941 60.414 233.578Q60.414 233.206 60.241 232.989Q60.069 232.772 59.794 232.772H59.396Q59.351 232.772 59.351 232.816Z"/>
+            <Path Stroke="#C4262E" StrokeThickness="0.2" Data="M30.6,228.25 H37.4 M46.6,228.25 H53.4"/>
+          </Canvas>
+        </Viewbox>
+      </DockPanel>
+
+      <Border x:Name="Notice" Visibility="Collapsed" Background="#3A2C14" CornerRadius="6" Padding="14,10" Margin="0,0,0,14">
+        <TextBlock x:Name="NoticeText" TextWrapping="Wrap" Foreground="#FFDFA8"/>
+      </Border>
+
+      <Grid x:Name="Meters" Height="176" Margin="0,0,0,16">
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      </Grid>
+
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock Text="LCD" Style="{StaticResource Head}"/>
+            <StackPanel Orientation="Horizontal">
+              <RadioButton x:Name="Page1" Style="{StaticResource Chip}" GroupName="page" Content="Switch left"/>
+              <RadioButton x:Name="Page0" Style="{StaticResource Chip}" GroupName="page" Content="Switch centre"/>
+              <RadioButton x:Name="Page2" Style="{StaticResource Chip}" GroupName="page" Content="Switch right"/>
+            </StackPanel>
+            <Border Background="#0E1012" CornerRadius="6" Padding="14" Margin="0,4,0,6">
+              <Border x:Name="LcdGlass" Background="#1C43C9" Padding="12,9" HorizontalAlignment="Center">
+                <StackPanel>
+                  <TextBlock x:Name="Lcd1" FontFamily="Consolas" FontSize="27" Foreground="#F3F6FF" Text="                "/>
+                  <TextBlock x:Name="Lcd2" FontFamily="Consolas" FontSize="27" Foreground="#F3F6FF" Text="                "/>
+                </StackPanel>
+              </Border>
+            </Border>
+            <TextBlock x:Name="PageNote" Style="{StaticResource Note}" Margin="0,0,0,12" Text=" "/>
+            <Grid x:Name="Slots">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            </Grid>
+            <TextBlock Style="{StaticResource Note}" Text="Choose (empty) on one side to give the other value the whole line."/>
+            <DockPanel Margin="0,14,0,0">
+              <Button x:Name="ResetPage" DockPanel.Dock="Right" Content="Reset this page"/>
+              <CheckBox x:Name="LcdLight" Content="LCD backlight on" Margin="0" VerticalAlignment="Center"/>
+            </DockPanel>
+          </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Column="2">
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Text="Lighting" Style="{StaticResource Head}"/>
+              <WrapPanel x:Name="Effects"/>
+              <TextBlock x:Name="EffectNote" Style="{StaticResource Note}" Margin="0,2,0,14" MinHeight="36"/>
+              <DockPanel>
+                <TextBlock x:Name="BrightText" DockPanel.Dock="Right" Text="60%"/>
+                <TextBlock Text="Brightness"/>
+              </DockPanel>
+              <Slider x:Name="Bright" Minimum="1" Maximum="100" SmallChange="1" LargeChange="10" AutomationProperties.Name="Brightness"/>
+              <DockPanel Margin="0,10,0,0">
+                <TextBlock x:Name="SpeedText" DockPanel.Dock="Right" Text="5"/>
+                <TextBlock Text="Effect speed"/>
+              </DockPanel>
+              <Slider x:Name="Speed" Minimum="1" Maximum="10" SmallChange="1" LargeChange="1" IsSnapToTickEnabled="True" TickFrequency="1" AutomationProperties.Name="Effect speed"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+            <StackPanel>
+              <TextBlock Text="App" Style="{StaticResource Head}"/>
+              <CheckBox x:Name="AutoStart" Content="Start with Windows"/>
+              <CheckBox x:Name="ToTray" Content="Keep running by the clock when closed"/>
+              <TextBlock x:Name="About" Style="{StaticResource Note}" Margin="0,4,0,0"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</Window>

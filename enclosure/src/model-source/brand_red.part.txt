@@ -1,0 +1,10 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Brand label, red print" {
+  material "Printing ink" (density: 0.0012 g/mm3)
+  color "#c4262e"
+  made by "printing"
+  sketch letters_plan on xy(0.4) { ink = move(import("brand_label.svg", color: "#C4262E"), by: [-28, -8]) }
+  letters = extrude(letters_plan, 0.05)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

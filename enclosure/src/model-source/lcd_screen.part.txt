@@ -1,0 +1,10 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "LCD screen" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#1f49e0"
+  bought
+  sketch plan on xy(-0.8) { screen = rect(64.5, 14.6) }
+  screen = extrude(plan, 0.2)
+  frame bezel_front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

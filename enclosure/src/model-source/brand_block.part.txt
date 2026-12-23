@@ -1,0 +1,17 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Brand block" {
+  material "Beech" (density: 0.0007 g/mm3)
+  color "#b26a40"
+  made by saw then grind
+  or made by laser
+  // rough: how far it stands out is judged from the side photo.
+  param height: length = 7 in 4..10 "Stands out by"
+  sketch plan on xy { outline = rect(57, 17, corner: 0.8) }
+  block = extrude(plan, height)
+  // Hollow behind the label, for the logo's LED.
+  sketch cavity_plan on block.bottom { cavity = rect(51, 11) }
+  cavity = cut(cavity_plan, depth: height - 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame face = place(block.top, at: [0, 0])
+}

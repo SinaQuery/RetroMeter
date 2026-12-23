@@ -1,0 +1,71 @@
+/* RetroMeter. Creator: Sina Jahanbakhsh */
+/* The colours come from the real box: mustard paint, brass, cream labels, and the dark desk mat. */
+:root{color-scheme:light;--lit:0;--ink:#1d1506;--cream:#f1e8d0;--paint:#cf8d10;--night:#0c1119;--pale:#e9edf5;--quiet:#9aa7bd}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-columns:minmax(0,1fr) 404px;background:var(--night);color:var(--pale);font:15px/1.4 "Segoe UI",sans-serif;overflow:hidden;user-select:none}
+h2,.plate,dt,dd,.slide{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-stretch:80%}
+p{margin:0}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid #6fb1ff;outline-offset:2px}
+
+#stage{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 38%,#2a3850 0,#151d2b 48%,#0c1119 100%);transition:background-color .5s}
+#stage::before{content:"";position:absolute;inset:0;background:#05080d;opacity:0;transition:opacity .6s}
+.dark #stage::before{opacity:.82}
+#stage canvas{position:absolute;inset:0;display:block;touch-action:none}
+header{position:absolute;z-index:1;left:24px;right:24px;top:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;pointer-events:none}
+header svg{width:196px;height:56px;display:block;border-radius:3px;box-shadow:0 2px 10px #0006}
+#status,#read{text-shadow:0 1px 5px #000c}
+#status{display:flex;align-items:center;gap:9px;font-size:14px}
+#status i{flex:none;width:10px;height:10px;border-radius:50%;background:#f0a53c}
+#status.on i{background:#58d36a;box-shadow:0 0 9px #58d36a}
+#notice{position:absolute;z-index:1;left:24px;right:24px;top:94px;padding:10px 14px;border-radius:6px;background:#4a3209;color:#ffe3b0;font-size:14px}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--quiet);pointer-events:none}
+footer{position:absolute;z-index:1;left:24px;right:24px;bottom:20px;display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;pointer-events:none}
+footer button{pointer-events:auto}
+#read{display:flex;gap:26px;margin:0}
+dt{font-size:16px;color:var(--quiet)}
+dd{margin:0;font-size:38px;line-height:1;font-variant-numeric:tabular-nums;width:86px}
+#views{display:flex;gap:6px;flex-wrap:wrap}
+#views button{padding:8px 13px;border:1px solid #46536b;border-radius:5px;background:#131b28cc;color:var(--pale);cursor:pointer}
+#views button:hover{border-color:#8fa1c2}
+#night[aria-pressed=true]{background:#dfe9ff;border-color:#dfe9ff;color:#101826}
+
+aside{overflow:auto;color:var(--ink);scrollbar-width:thin;scrollbar-color:#8a5c05 transparent;box-shadow:-14px 0 34px #0009;z-index:2;
+  background:repeating-linear-gradient(0deg,#0000 0 2px,#5a380014 2px 3px,#fff1 3px 4px),linear-gradient(100deg,#d9981a,#c6850c 60%,#b87a08)}
+section{padding:13px 22px 10px}
+section+section{border-top:0;position:relative}
+section+section::before{content:"";display:block;height:14px;margin:-4px -22px 11px;background:linear-gradient(180deg,#fff3 0,#0000 30%,#0003 100%),linear-gradient(90deg,#b98f3b,#f3dc96 22%,#cda24c 45%,#f0d58a 70%,#b58a36);box-shadow:0 1px 3px #0006}
+h2{margin:0 0 9px;font-size:24px;line-height:1;font-weight:700}
+.note{font-size:13.5px;margin:7px 0 8px;min-height:19px}
+
+.plates{display:grid;gap:8px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plate{position:relative;height:38px;border:0;border-radius:3px;background:#dccfb0;color:var(--ink);font-size:16.5px;font-weight:600;cursor:pointer;box-shadow:0 0 0 2px #7a4b22,0 2px 4px 2px #0005}
+.plate::after{content:"";position:absolute;inset:3px;border:1px solid #1d150699;border-radius:1px;pointer-events:none}
+.plate:hover{background:#ebdfc2}
+.plate[aria-checked=true]{background:#fffdf5;box-shadow:0 0 0 2px #7a4b22,0 0 18px 5px #fff6d8}
+#effects .plate[aria-checked=true]{background:color-mix(in srgb,#d3dcf2,#fff calc(var(--lit)*100%));box-shadow:0 0 0 2px #7a4b22,0 0 22px 7px rgb(225 236 255/calc(.15 + var(--lit)*.85))}
+.plate:disabled{opacity:.45;cursor:default}
+
+.line{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-bottom:9px}
+.line b{grid-column:1/-1;font-weight:600;font-size:14px}
+select,.slot input{width:100%;height:32px;border:1px solid #6d4508;border-radius:4px;background:var(--cream);color:var(--ink);padding:0 8px;font-size:14px}
+.slot input{margin-top:4px;height:28px;background:#e5d9ba}
+.slot input::placeholder{color:#6a5a3a}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.check{display:flex;align-items:center;gap:10px;min-height:29px;cursor:pointer}
+.check input{appearance:none;flex:none;width:20px;height:20px;margin:0;border-radius:3px;background:var(--cream);border:1px solid #6d4508;cursor:pointer}
+.check input:checked{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23f1e8d0' stroke-width='2.6'%3E%3Cpath d='M3 9l4 4 8-8'/%3E%3C/svg%3E")}
+.check input:disabled{opacity:.5}
+.text{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:6px 0;cursor:pointer}
+.slide{display:flex;justify-content:space-between;font-size:17px;font-weight:600}
+.slide output{font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;width:100%;height:28px;margin:0 0 2px;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#3a2503;box-shadow:inset 0 1px 3px #000a,0 1px 0 #fff4}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;border:1px solid #6b4d14;background:radial-gradient(circle at 35% 30%,#fff6d2,#d9b45c 45%,#8f6a22);box-shadow:0 2px 5px #0008}
+input[type=range]:disabled{opacity:.4;cursor:default}
+#secApp .note{margin:5px 0 0}
+
+@media(max-width:940px){body{grid-template-columns:minmax(0,1fr) 340px}section{padding-inline:16px}section+section::before{margin-inline:-16px}dd{font-size:30px;width:68px}#read{gap:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

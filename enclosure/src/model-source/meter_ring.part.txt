@@ -1,0 +1,15 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Meter ring" {
+  use panel = part("front_panel.part")
+  material "360 brass"
+  color "#d8b558"
+  made by form then solder
+
+  param width: length = 0.8 in 0.5..3 "Ring width"
+  param height: length = 1 in 0.3..2 "Ring height"
+  sketch plan on xy { ring = circle(d: panel.window_d + 2 * width) - circle(d: panel.window_d - 0.2) }
+  ring = extrude(plan, height)
+  crown = fillet(edges(ring.top), 0.25)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

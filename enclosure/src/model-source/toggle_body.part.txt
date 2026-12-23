@@ -1,0 +1,22 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Toggle body" {
+  use panel = part("front_panel.part")
+  material "304 stainless"
+  color "#b9bbbd"
+  bought
+  designation "Mini toggle switch, on-off-on, 6 mm bushing"
+  // rough: a standard MTS-103 body.
+  sketch body_plan on xy { body = rect(8, 13, corner: 0.5) }
+  body = extrude(body_plan, 10, down: true)
+  sketch bush_plan on xy { bush = circle(d: 5.9) }
+  bush = extrude(bush_plan, panel.thick + 4)
+  sketch nut_plan on xy(panel.thick) { nut = ngon(6, across: 8) }
+  nut = extrude(nut_plan, 2)
+  nut_rim = chamfer(edges(nut.end, nut.sides), 0.4)
+  // Room for the lever to swing.
+  sketch mouth_plan on bush.top { mouth = circle(d: 4.6) }
+  mouth = cut(mouth_plan, depth: 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame swivel = place(origin: [0, 0, panel.thick + 1], z: [1, 0, 0], x: [0, 1, 0])
+}

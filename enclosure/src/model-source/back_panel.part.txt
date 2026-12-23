@@ -1,0 +1,29 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Back panel" {
+  use side = part("side_board.part")
+  material "Plywood" (density: 0.00065 g/mm3)
+  color "#d3920f"
+  made by saw then drill then coat
+  or made by laser
+  or made by cnc_router
+
+  param thick: length = 3 in 2..6 "Panel thickness"
+  param usb_d: length = 11 in 8..20 "USB-C socket hole"
+  let height = side.height
+  let screw_x = side.width / 2 - 5.5
+  // Drawn as seen from behind the box.
+  sketch plan on xy {
+    outline = rect(side.width, height, center: [0, height / 2], corner: 4)
+  }
+  panel = extrude(plan, thick)
+  // The USB-C socket goes in from outside and its nut holds it from inside.
+  // rough: hole size worked out from photos.
+  usb_hole = hole(panel.top, at: [-61, 17], d: usb_d)
+  corner_screws = hole(panel.top, at: [[-screw_x, 13], [screw_x, 13], [-screw_x, height - 10], [screw_x, height - 10]], d: 3)
+  soft_rim = fillet(edges(panel.top, panel.sides), 0.8)
+
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(corner_screws, at: panel.top)
+  frame usb_seat = axis(usb_hole, at: panel.top)
+}

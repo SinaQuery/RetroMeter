@@ -1,0 +1,17 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Top board" {
+  use side = part("side_board.part")
+  material "Beech plywood" (density: 0.00068 g/mm3)
+  color "#c98a5e"
+  made by saw
+  or made by laser
+  or made by cnc_router
+
+  // The front edge is beveled to the panel's slope.
+  sketch profile on yz {
+    section = polygon([[side.k * (side.height - side.sheet), side.height - side.sheet], [side.depth, side.height - side.sheet], [side.depth, side.height], [side.run, side.height]])
+  }
+  board = extrude(profile, side.width, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

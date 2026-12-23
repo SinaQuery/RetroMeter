@@ -1,0 +1,11 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Needle" {
+  material "Aluminum" (density: 0.0027 g/mm3)
+  color "#d41f1f"
+  bought
+  // Starts outside the name plate's dome, which hides the rest.
+  sketch plan on xy { needle = polygon([[-0.3, 10.2], [0.3, 10.2], [0.16, 22.6], [-0.16, 22.6]]) }
+  needle = extrude(plan, 0.25)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

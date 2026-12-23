@@ -1,0 +1,12 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "PWR label, black print" {
+  material "Printing ink" (density: 0.0012 g/mm3)
+  color "#1b1b1b"
+  made by "printing"
+  sketch line_plan on xy(0.4) { line = rect(18.2, 8.2, corner: 0.5) - rect(17.8, 7.8, corner: 0.3) }
+  line = extrude(line_plan, 0.05)
+  sketch letters_plan on xy(0.4) { ink = move(import("pwr_label.svg", color: "#1B1B1B"), by: [-10, -5]) }
+  letters = extrude(letters_plan, 0.05)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

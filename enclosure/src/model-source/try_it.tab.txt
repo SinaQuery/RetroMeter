@@ -1,0 +1,17 @@
+{"title":"Try it","show":"world","format":"2.127","physics":6,"result":"illustrated",
+"place":"desk",
+"design":{"at":[0,0,0]},
+"props":{"mug":{"model":"mug","at":[165,95,0],"turn":[0,0,-35]}},
+"camera":{"from":[-16,12],"at":[0,40,45],"span":330},
+"joints":{"page_switch":{"spring":"0.0005 N·m/deg","rest":0,"damping":"0.00002 N·m·s/deg"}},
+"scenes":[{"title":"PC at work","seconds":9,"expect":["design stays upright"],
+"steps":[
+{"t":0.3,"for":1.1,"drive":"cpu","to":-22,"steady":true,"hold":999,"button":"Start a game"},
+{"t":0.5,"for":1.4,"drive":"gpu","to":-31,"steady":true,"hold":999},
+{"t":0.6,"for":1.8,"drive":"ram","to":-12,"steady":true,"hold":999},
+{"t":0.6,"for":0.4,"change":"disk_label","glow":1,"color":"#3f6dff"},
+{"t":0.3,"for":0.4,"change":"pwr_label","glow":1,"color":"#ff4a34"},
+{"t":4.6,"for":1.2,"drive":"cpu","to":30,"steady":true,"hold":999,"button":"Back to idle"},
+{"t":4.7,"for":1.4,"drive":"gpu","to":32,"steady":true,"hold":999},
+{"t":4.8,"for":1.6,"drive":"ram","to":10,"steady":true,"hold":999},
+{"t":4.9,"for":0.5,"change":"disk_label","glow":0,"color":"#8fb0ff"}]}]}

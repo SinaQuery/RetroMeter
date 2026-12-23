@@ -1,0 +1,14 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "Lamp block" {
+  material "Beech" (density: 0.0007 g/mm3)
+  color "#b26a40"
+  made by saw then grind
+  or made by laser
+  // rough: how far it stands out is judged from the side photo.
+  param height: length = 5.5 in 3..10 "Stands out by"
+  sketch plan on xy { outline = rect(21.4, 10.6, corner: 0.8) - rect(17, 7) }
+  block = extrude(plan, height)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame face = place(block.top, at: [0, 0])
+}

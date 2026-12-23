@@ -1,0 +1,23 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "LCD 1602 module" {
+  material "Glass-filled plastic" (density: 0.0018 g/mm3)
+  color "#2b2d30"
+  bought
+  designation "LCD 1602, blue, with HW-61 I2C backpack"
+
+  // Standard 1602 sizes: 80 x 36 board, 71.2 x 24.2 frame, 64.5 x 16 window.
+  sketch board_plan on xy(-7) { board = rect(80, 36) - repeat(circle(d: 3), at: grid(center: [0, 0], count: [2, 2], step: [75, 31])) }
+  board = extrude(board_plan, 1.6, down: true)
+  sketch bezel_plan on xy(-7) { bezel = rect(71.2, 24.2, corner: 0.6) }
+  bezel = extrude(bezel_plan, 7)
+  sketch window_plan on bezel.top { window = rect(64.5, 14.6) }
+  window = cut(window_plan, depth: 0.8)
+  window_slope = chamfer(edges(bezel.top, window.walls), 0.7)
+  // The I2C backpack along the board's top edge.
+  sketch pack_plan on xy(-10.5) { pack = rect(41.5, 19, center: [-15, 6.5]) }
+  pack = extrude(pack_plan, 1.6, down: true)
+  sketch pin_plan on xy(-8.4) { pins = rect(40, 2.4, center: [-15, 14.6]) }
+  pins = extrude(pin_plan, 2.4, down: true)
+  frame bezel_front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,4 @@
+# RetroMeter. Creator: Sina Jahanbakhsh
+psutil>=5.9
+pyserial>=3.5
+nvidia-ml-py>=12.0   # used only if an NVIDIA GPU is found; harmless otherwise

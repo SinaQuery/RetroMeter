@@ -1,0 +1,12 @@
+partdown 2
+// RetroMeter. Creator: Sina Jahanbakhsh
+part "LCD trim" {
+  use panel = part("front_panel.part")
+  material "360 brass"
+  color "#d8b558"
+  made by form then solder
+  param width: length = 0.8 in 0.5..1 "Trim width"
+  sketch plan on xy { frame_shape = rect(panel.lcd_w + 2 * width, panel.lcd_h + 2 * width, corner: 1) - rect(panel.lcd_w, panel.lcd_h) }
+  trim = extrude(plan, 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
